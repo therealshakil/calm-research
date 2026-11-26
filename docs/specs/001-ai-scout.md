@@ -147,23 +147,20 @@ so a learning reaches calm only after the council has tested it.
 3. **Propose.** What the council backs becomes the one draft PR into calm (v2, unchanged),
    with the council's synthesis in the PR description beside each Constitution Check.
 
-**The cloud has none of the laptop's setup.**
-It can't see `~/.claude`, calm-live, or the global privacy-guard hook.
-So the run clones what it needs: `calm-research`, `calm` (the Constitution, voice, council, the guard script),
-and `calm-terms`, a private repo that holds one file, the privacy term list.
-The list moves there from `calm-private`, so the run never holds the private notes at all;
-the local guard's default path moves with it, so there's still one list.
-`calm-research` carries its own project hook that runs the guard on every push, pointed at that list.
+**Public in, public out.**
+The privacy guard exists because a local session carries private context: memory, `calm-private`, the chat.
+A cloud run starts with none of that.
+If everything it reads is public, there's nothing private for it to leak, so it needs no guard and no term list.
+It clones `calm-research` and `calm` (the Constitution, voice, council), reads the open web, and nothing else.
+The one door to close is connectors: a cloud task gets the account's claude.ai connectors (mail, drive,
+calendar, docs) by default, so it's created with none.
 
 - **R10 (Ubiquitous).** The scout shall run as a weekly cloud scheduled task that needs no local machine.
 - **R11 (Event).** WHEN an item clears the calm-change bar, the scout shall convene the calm-council on it
   before proposing; only items the council backs shall enter the PR.
-- **R12 (Ubiquitous).** Every push from the cloud run shall pass the privacy guard.
-- **R13 (Unwanted).** IF the term list can't be read in the cloud, THEN the run shall push nothing and
-  leave one plain line in the run log. (Unlike local R4: there, no list means someone else's machine;
-  here it means the guard is broken, so it fails closed.)
-- **R14 (Ubiquitous).** The run shall never clone `calm-private`. Its only private source is `calm-terms`,
-  which holds the term list and nothing else, and the run writes nothing to it.
+- **R12 (Ubiquitous).** The run's inputs shall be public only: the `calm` and `calm-research` repos and the
+  open web. It shall never clone a private repo.
+- **R13 (Ubiquitous).** The scheduled task shall be created with no connectors (`clear_mcp_connections`).
 
 **Not this:** no notifications; the digest and the PR wait where they are.
 No council on weeks with nothing to debate.
@@ -171,8 +168,8 @@ No second scheduled task; one run does all three steps.
 
 **Check.**
 Serves VIII (calm learns while you're away) and VII (the council advises; the PR still waits for you).
-Violates none; the guard fails closed.
-Subtracts the need to remember to run it.
+Violates none; private data never enters the run, so none can leave it (X).
+Subtracts the need to remember to run it, and needs no guard, term list or extra repo in the cloud.
 Calm: a weekly run that's usually quiet, and nothing pings.
 
 ## Tasks
