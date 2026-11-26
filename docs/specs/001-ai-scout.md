@@ -129,6 +129,49 @@ Steps 1–2 ship first; v2 (3–6) follows, assess-and-park before auto-close.
 - **Stale window (R7).** About three weekly runs.
 - **Status surface (R6).** The digest line is enough until *Calm progress + todo* is built.
 
+## Amendment 1 — it runs in the cloud: research, debate, propose
+
+**Status:** draft — to lock · **Date:** 2026-11-26
+
+The scout runs on its own, weekly, even with the laptop off.
+It becomes a cloud scheduled task, and gains a debate between research and proposal,
+so a learning reaches calm only after the council has tested it.
+
+**The run, once a week (Monday 07:00 Nairobi, 04:00 UTC):**
+
+1. **Research.** v1 as specified: one digest in `digests/`, committed and pushed in `calm-research`.
+2. **Debate.** Only for items that clear the calm-change bar, the scout convenes the `calm-council`
+   (from calm's `.claude/skills`): independent personas on different models argue the change.
+   Items the council doesn't back stay in the digest, with one line on why.
+   Most weeks nothing clears the bar, so there is no debate and no cost.
+3. **Propose.** What the council backs becomes the one draft PR into calm (v2, unchanged),
+   with the council's synthesis in the PR description beside each Constitution Check.
+
+**The cloud has none of the laptop's setup.**
+It can't see `~/.claude`, calm-live, or the global privacy-guard hook.
+So the run clones what it needs: `calm-research`, `calm` (the Constitution, voice, council, the guard script),
+and `calm-private` for one file only, the privacy term list.
+`calm-research` carries its own project hook that runs the guard on every push, pointed at that list.
+
+- **R10 (Ubiquitous).** The scout shall run as a weekly cloud scheduled task that needs no local machine.
+- **R11 (Event).** WHEN an item clears the calm-change bar, the scout shall convene the calm-council on it
+  before proposing; only items the council backs shall enter the PR.
+- **R12 (Ubiquitous).** Every push from the cloud run shall pass the privacy guard.
+- **R13 (Unwanted).** IF the term list can't be read in the cloud, THEN the run shall push nothing and
+  leave one plain line in the run log. (Unlike local R4: there, no list means someone else's machine;
+  here it means the guard is broken, so it fails closed.)
+- **R14 (Ubiquitous).** The run shall read from `calm-private` only the term list, and write nothing to it.
+
+**Not this:** no notifications; the digest and the PR wait where they are.
+No council on weeks with nothing to debate.
+No second scheduled task; one run does all three steps.
+
+**Check.**
+Serves VIII (calm learns while you're away) and VII (the council advises; the PR still waits for you).
+Violates none; the guard fails closed.
+Subtracts the need to remember to run it.
+Calm: a weekly run that's usually quiet, and nothing pings.
+
 ## Tasks
 
 Filled at build time (after lock); each cites its requirement.
