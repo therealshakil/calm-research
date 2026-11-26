@@ -150,7 +150,9 @@ so a learning reaches calm only after the council has tested it.
 **The cloud has none of the laptop's setup.**
 It can't see `~/.claude`, calm-live, or the global privacy-guard hook.
 So the run clones what it needs: `calm-research`, `calm` (the Constitution, voice, council, the guard script),
-and `calm-private` for one file only, the privacy term list.
+and `calm-terms`, a private repo that holds one file, the privacy term list.
+The list moves there from `calm-private`, so the run never holds the private notes at all;
+the local guard's default path moves with it, so there's still one list.
 `calm-research` carries its own project hook that runs the guard on every push, pointed at that list.
 
 - **R10 (Ubiquitous).** The scout shall run as a weekly cloud scheduled task that needs no local machine.
@@ -160,7 +162,8 @@ and `calm-private` for one file only, the privacy term list.
 - **R13 (Unwanted).** IF the term list can't be read in the cloud, THEN the run shall push nothing and
   leave one plain line in the run log. (Unlike local R4: there, no list means someone else's machine;
   here it means the guard is broken, so it fails closed.)
-- **R14 (Ubiquitous).** The run shall read from `calm-private` only the term list, and write nothing to it.
+- **R14 (Ubiquitous).** The run shall never clone `calm-private`. Its only private source is `calm-terms`,
+  which holds the term list and nothing else, and the run writes nothing to it.
 
 **Not this:** no notifications; the digest and the PR wait where they are.
 No council on weeks with nothing to debate.
