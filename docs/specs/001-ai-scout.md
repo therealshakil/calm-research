@@ -129,6 +129,49 @@ Steps 1–2 ship first; v2 (3–6) follows, assess-and-park before auto-close.
 - **Stale window (R7).** About three weekly runs.
 - **Status surface (R6).** The digest line is enough until *Calm progress + todo* is built.
 
+## Amendment 1 — it runs in the cloud: research, debate, propose
+
+**Status:** locked — co-authored with the maintainer (2026-11-26: "public in, public out", "y") · **Date:** 2026-11-26
+
+The scout runs on its own, weekly, even with the laptop off.
+It becomes a cloud scheduled task, and gains a debate between research and proposal,
+so a learning reaches calm only after the council has tested it.
+
+**The run, once a week (Monday 07:00 Nairobi, 04:00 UTC):**
+
+1. **Research.** v1 as specified: one digest in `digests/`, committed and pushed in `calm-research`.
+2. **Debate.** Only for items that clear the calm-change bar, the scout convenes the `calm-council`
+   (from calm's `.claude/skills`): independent personas on different models argue the change.
+   Items the council doesn't back stay in the digest, with one line on why.
+   Most weeks nothing clears the bar, so there is no debate and no cost.
+3. **Propose.** What the council backs becomes the one draft PR into calm (v2, unchanged),
+   with the council's synthesis in the PR description beside each Constitution Check.
+
+**Public in, public out.**
+The privacy guard exists because a local session carries private context: memory, `calm-private`, the chat.
+A cloud run starts with none of that.
+If everything it reads is public, there's nothing private for it to leak, so it needs no guard and no term list.
+It clones `calm-research` and `calm` (the Constitution, voice, council), reads the open web, and nothing else.
+The one door to close is connectors: a cloud task gets the account's claude.ai connectors (mail, drive,
+calendar, docs) by default, so it's created with none.
+
+- **R10 (Ubiquitous).** The scout shall run as a weekly cloud scheduled task that needs no local machine.
+- **R11 (Event).** WHEN an item clears the calm-change bar, the scout shall convene the calm-council on it
+  before proposing; only items the council backs shall enter the PR.
+- **R12 (Ubiquitous).** The run's inputs shall be public only: the `calm` and `calm-research` repos and the
+  open web. It shall never clone a private repo.
+- **R13 (Ubiquitous).** The scheduled task shall be created with no connectors (`clear_mcp_connections`).
+
+**Not this:** no notifications; the digest and the PR wait where they are.
+No council on weeks with nothing to debate.
+No second scheduled task; one run does all three steps.
+
+**Check.**
+Serves VIII (calm learns while you're away) and VII (the council advises; the PR still waits for you).
+Violates none; private data never enters the run, so none can leave it (X).
+Subtracts the need to remember to run it, and needs no guard, term list or extra repo in the cloud.
+Calm: a weekly run that's usually quiet, and nothing pings.
+
 ## Tasks
 
 Filled at build time (after lock); each cites its requirement.

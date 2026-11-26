@@ -9,8 +9,9 @@ A scout for what's *useful to Shakil*, not the whole AI firehose. It reads the w
 its place through his lens, and writes **one** calm digest. Signal for a builder-supervisor, not a feed for
 a spectator. It lives in the public `calm-research` repo; calm pulls from it by draft PR.
 
-Governed by [`docs/specs/001-ai-scout.md`](../../../docs/specs/001-ai-scout.md) (locked). This file is v1
-(the digest, built); v2 (learnings folded back into calm as one draft PR) is specced there, still to build.
+Governed by [`docs/specs/001-ai-scout.md`](../../../docs/specs/001-ai-scout.md) (locked, with Amendment 1).
+One run does three things: research (the digest), debate (the council, only when something clears the
+bar), propose (one draft PR into calm). It runs weekly as a cloud scheduled task, laptop not needed.
 
 ## The lens (what counts as signal)
 
@@ -42,11 +43,11 @@ Cast wide, then **cut hard**. A short, true digest beats a long, padded one.
 
 ## The digest (what it writes)
 
-- Path: `/home/shakil/Projects/calm-research/digests/<ISO-year>-W<week>.md` (e.g. `digests/2026-W28.md`).
-  One file per week. It's public: the privacy guard checks every push.
+- Path: `digests/<ISO-year>-W<week>.md` in the `calm-research` checkout (e.g. `digests/2026-W28.md`).
+  One file per week, and it's public.
 - **Cap: 5–8 items.** If fewer earn their place, write fewer — never pad. If nothing does, say so plainly.
 - Shape, calm and glanceable (voice: calm's `docs/calm-language.md`; links: calm's
-  `docs/specs/007-cli-conventions.md`, both read live from `~/.claude/calm-live`):
+  `docs/specs/007-cli-conventions.md`, read from the `calm` checkout):
 
   ```
   # ai-scout · 2026-W28
@@ -72,8 +73,10 @@ Cast wide, then **cut hard**. A short, true digest beats a long, padded one.
 
 ## Calm rules (always)
 
-- **Informs, never acts.** It writes the digest (that's its job) and nothing else — never signs him up,
-  contacts anyone, or changes other files. Art VII: recommend, never execute.
+- **Recommends, never executes.** It writes the digest and, rarely, one draft PR into calm. Nothing else:
+  it never merges, never signs anyone up, never contacts anyone. Art VII.
+- **Public in, public out.** Read only public sources: the `calm` and `calm-research` repos and the open
+  web. Never clone a private repo, never use a connector. Private data can't leave a run it never entered.
 - **No nag.** It's weekly and it waits on the page; it never pings or chases. If run off-schedule, fine.
 - **Honest cut.** Always say what it skipped and why — a silent digest reads as "nothing happened" when it
   didn't. No hidden truncation.
@@ -82,6 +85,35 @@ Cast wide, then **cut hard**. A short, true digest beats a long, padded one.
 ## Commit
 
 One digest file, single concern → straight to `calm-research`'s `main` once written. Per calm's
-`docs/specs/007-cli-conventions.md`: absolute paths, `git -C /home/shakil/Projects/calm-research`, one op
-per command, **push after the commit**. Type: `research`. Message e.g. `research: ai-scout 2026-W28`.
-Never write into calm itself in v1.
+`docs/specs/007-cli-conventions.md`: absolute paths, `git -C <calm-research checkout>`, one op per
+command, **push after the commit**. Type: `research`. Message e.g. `research: ai-scout 2026-W28`.
+
+## Debate (only when something clears the bar)
+
+After the digest, ask of each kept item: does this genuinely warrant a change to calm?
+The bar is strict. It passes only if it maps to a named artifact (a research entry, a parked spec-drop,
+an article note) and advances a specific Article of calm's `CONSTITUTION.md`. When unsure, it stays in
+the digest. Most weeks nothing passes: skip the debate and the PR, and end with the digest alone.
+
+For what passes, convene the council: read calm's `.claude/skills/calm-council/SKILL.md` and follow it,
+one council for the batch. Items the council doesn't back stay in the digest with one line on why.
+
+## Propose (one draft PR into calm)
+
+What the council backs becomes **one** draft PR into calm, never more than one open at a time.
+
+- First check for an open scout PR in `therealshakil/calm` (head branch starting `scout/`). If one is
+  open, add nothing new this week; note the backed items in the digest instead.
+- Branch `scout/<year>-W<week>` from calm's `main`. Touch only: `docs/research.md` (a new entry: evidence,
+  the call, sources, a link to the digest), `docs/specs/spec-ideas.md` or an app's `spec-ideas.md` (a
+  parked drop), or article notes. Never a numbered spec, `CLAUDE.md`, or `CONSTITUTION.md`.
+- Open it as a **draft** with `gh pr create --draft`. Description: the digest lines it came from, the
+  council's synthesis, and a four-line Constitution Check per change. Never merge it.
+- Write one quiet line at the top of this week's digest:
+  `1 learning PR waiting — [glance](<pr url>) or let it roll.` No red, no count.
+
+## Roll gently (housekeeping, every run)
+
+If a scout PR in calm has been open more than three weeks, close it with one plain comment:
+"Closing to keep things light. The learning stays in the digest." Remove the waiting line from the
+newest digest. Nothing is lost; ignoring a PR is allowed.
