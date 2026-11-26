@@ -131,7 +131,7 @@ Steps 1–2 ship first; v2 (3–6) follows, assess-and-park before auto-close.
 
 ## Amendment 1 — it runs in the cloud: research, debate, propose
 
-**Status:** draft — to lock · **Date:** 2026-11-26
+**Status:** locked — co-authored with the maintainer (2026-11-26: "public in, public out", "y") · **Date:** 2026-11-26
 
 The scout runs on its own, weekly, even with the laptop off.
 It becomes a cloud scheduled task, and gains a debate between research and proposal,
